@@ -1,0 +1,2201 @@
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link link href='https://fonts.googleapis.com/css?family=Anek Devanagari' rel='stylesheet'>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #c1cefa; font-family:anek devanagari; user-select:none; margin: 0 10px;
+ }
+    .card { background-color: #000; color: white; border-radius: 2rem 2rem 0rem 0rem; margin-top:120px; padding: 2rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .option { border: 1px solid rgb(52,52,21,0.2); border-radius: 1rem; padding: 0.5rem 1rem; margin: 0.5rem 0; color:#000; font-size:13px; cursor: pointer; }
+    #questionText {color:#000; line-height:1.7; font-weight:700; font-size:14.5px;}
+    
+   .quiz-card {
+    background: white;
+    color: #000;
+    border-radius: 0.5rem;
+    padding: 1rem 1rem 4rem 1rem;
+    width: 100%;
+      max-width: 480px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.52);
+  }
+ #timerrc15 {
+    width: 38px;
+    position:absolute;
+    height: 38px;
+    right:45px;
+    margin-top:-28px;
+    background: linear-gradient(135deg, #9333ea, #7e22ce);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(128, 0, 128, 0.2);
+    transition: background 0.3s ease;
+  }
+
+  /* Timer Blinking Animation */
+  .blink {
+    animation: blinker 1s linear infinite;
+  }
+
+  @keyframes blinker {
+    50% { opacity: 0.3; }
+  }
+
+  /* Timer Alert Text */
+  #timerrc15Text {
+    font-size: 9px;
+    position:absolute;
+    color: red; /* Tailwind red-600 */
+    font-weight: 600;
+    width:70px;
+    margin-top:14px;
+    background:#fff;
+    line-height:20px;
+    padding:0px 5px;
+    border-radius:25px 20px 0px 0px;
+    right:30px;
+    animation: fadeIn 0.4s ease-in-out;
+    min-height: 1.2rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Timer Section Container */
+  #timerSection {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  
+  input[type="checkbox"] {
+  width: 1rem;
+  height: 0.7rem;
+}
+    .correct { background-color: #52c55e !important; }
+    .wrong { background-color: #ef5252 !important; }
+    .selected { background-color: #c084fc !important; }
+    
+     .shake-error {
+    color: red;
+    animation: shake 0.3s;
+  }
+
+  .shake-error input[type="checkbox"] {
+    outline: 2px solid red;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    52% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+  }
+  
+@keyframes zoomOut {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zoom-out {
+  animation: zoomOut 0.3s ease-out;
+}
+
+@keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.3);
+      opacity: 0.3;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 1.5s infinite ease-in-out;
+  }
+  
+  #topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000;
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+  }
+
+  #quizTitle {
+    font-size: 13px;
+    letter-spacing:0.5px;
+    font-weight: 700;
+    line-height:1.5;
+    color: orange;
+  }
+ 
+ .palette-scroll-container {
+  display: flex;
+  flex-wrap: wrap;              /* ✅ लाइन ब्रेक की अनुमति */
+  max-height: 76px;            /* ✅ कंटेनर की सीमित ऊँचाई */
+  overflow-y: auto;             /* ✅ नीचे की ओर scroll */
+  overflow-x: hidden;           /* ✅ horizontal scroll बंद */
+  gap: 10px;
+  padding: 10px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+}
+
+.palette-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+.palette-scroll-container::-webkit-scrollbar-thumb {
+  background-color: red;
+  border-radius: 4px;
+}
+.palette-btn {
+  width: 1.5rem;                 /* w-8 */
+  height: 1.5rem;                /* h-8 */
+  border-radius: 9999px;       /* rounded-full */
+  border: 1px solid #ccc;      /* border */
+  font-size: 9px;         /* text-sm */
+  font-weight: 700;            /* font-bold */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: gray;   /* default background */
+  color: #fff;              /* default purple text */
+}
+
+/* जब currentQuestion हो */
+.palette-btn.current {
+  outline: 2px solid #facc15;  /* ring-yellow-300 */
+  outline-offset: 1px;
+}
+
+/* सही उत्तर */
+.palette-btn.correct {
+  background-color: #22c55e;   /* bg-green-500 */
+  color: white;
+}
+
+/* गलत उत्तर */
+.palette-btn.wrong {
+  background-color: #ef4444;   /* bg-red-500 */
+  color: white;
+}
+  </style>
+  <style>
+.option.shake-error {
+  animation: shake 0.5s;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+</style>
+
+<body class="flex flex-col items-center justify-center min-h-screen">
+<div id="loaderOverlay" class="fixed inset-0 bg-white flex flex-col items-center justify-center z-[9999]">
+  <div class="w-20 h-20 rounded-full bg-red-500 opacity-70 animate-pulse-ring mb-6"></div>
+  <div class="text-red-800 text-lg font-semibold animate-pulse">Loading…</div>
+</div>
+<div id="consentScreenrc15" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden px-0">
+  <div class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md text-center text-purple-900 mx-2 relative overflow-visible">
+    
+    <!-- ✅ Image appearing from inside the popup (30% hidden below) -->
+    <div class="relative w-full overflow-hidden" style="margin-top: -80px; height: 150px; border-radius:20px;">
+      <img 
+        src="https://www.lucentkitab.com/wp-content/uploads/2023/04/Mp-Gk-in-Hindi-.jpg" 
+        class="w-full h-auto object-cover rounded-t-[2rem] relative z-10"
+        style="margin-bottom: -30px;"
+      />
+    </div>  
+  
+    <div class="bg-white rounded-2xl py-5 px-2 shadow-md p-1 mb-4">
+  <!-- Title -->
+  <h2 class="text-lg font-bold text-red-600 border-b pb-2 mb-3">मध्यप्रदेश सामान्य ज्ञान QUIZ<p style="color:#000; letter-spacing:1.5px; font-size:10px;">टॉप 200 महत्वपूर्ण प्रश्न</p></h2>
+
+  <!-- Flex Fields -->
+  <div class="flex flex-wrap justify-between text-sm text-gray-800 gap-2">
+    
+    <div class="flex-1 min-w-[100px] bg-purple-50 px-4 py-3 rounded-lg shadow-inner border border-purple-200">
+      <div class="font-semibold text-gray-600">कुल प्रश्न</div>
+      <div class="text-sm font-bold text-purple-800">200</div>
+    </div>
+
+    <div class="flex-1 min-w-[100px] bg-purple-50 px-4 py-3 rounded-lg shadow-inner border border-purple-200">
+      <div class="font-semibold text-gray-600">समय</div>
+      <div class="text-sm font-bold text-purple-800">30s / प्रश्न</div>
+    </div>
+
+    <div class="flex-1 min-w-[100px] bg-purple-50 px-4 py-3 rounded-lg shadow-inner border border-purple-200">
+      <div class="font-semibold text-gray-600">भाषा</div>
+      <div class="text-sm font-bold text-purple-800">हिंदी</div>
+    </div>
+  </div>
+</div>
+   <div class="pt-3">
+      <label class="inline-flex items-center justify-center space-x-2 consent-box">
+        <input type="checkbox" id="consentCheckbox" class="form-checkbox text-purple-600 h-4 w-4">
+        <span class="text-sm">मैं Test देने के लिए तैयार हूँ</span>
+      </label><br>
+      <button id="startQuizBtn" onclick="acceptConsent()" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-7 rounded-full transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+        ✅ हाँ, शुरू करें
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div id="continueModalrc15" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-2xl p-6 w-80 text-center shadow-xl">
+    <h2 class="text-xl font-semibold mb-2 text-purple-700"><img width="30" src="https://www.svgrepo.com/show/438621/history-round.svg" style="position:absolute; margin-top:-10px; margin-left:-10px; vertical-align: middle;" /> पिछली क्विज़ मिली</h2>
+    <p class="text-gray-600 mb-4">आपने पहले भी इस टेस्ट को attempt किया है किसी कारण से आपने इसे बीच में ही छोड़ दिया था क्या आप इस टेस्ट को वहीं से जारी रखना चाहेंगे?</p>
+    <div class="flex justify-between">
+      <button onclick="resumeQuiz()" class="bg-green-600 text-white px-4 py-2 rounded-full">🚀   जी, हाँ</button>
+      <button onclick="startFresh()" class="bg-red-300 text-black-800 px-4 py-2 rounded-full">❌   नहीं</button>
+    </div>
+  </div>
+</div>
+<!-- Quiz Page -->
+<div id="quizPagerc15" class="quiz-card w-96 hidden">
+<div id="topBar" class="flex justify-between items-center bg-white shadow p-3 rounded-xl mb-4">
+  <div id="quizTitle" class="text-sm font-semibold text-gray-800">मध्यप्रदेश सामान्य ज्ञान QUIZ<br><span style="font-size:10px; color:#ccc; letter-spacing:1.5px;">टॉप 200 महत्वपूर्ण प्रश्न</span></div>
+   <div id="timerSection">
+  <div id="timerrc15">30s</div>
+  <div id="timerrc15Text"></div>
+</div>
+</div>
+  <div  id="questionPaletterc15" class="palette-scroll-container">
+</div>
+  <div class="flex justify-between">
+    <button onclick="prevPage()"></button>
+    <span style="position:absolute; margin-top:-20px; font-size:13px; color:transparent; left:38px;"><span id="questionCounterrc15"></span></span>
+  </div>
+  <br>
+  <div id="question" class="text-sm font-medium mb-4 bg-red-100 p-4 rounded-xl w-full shadow-sm"><p id="questionText" class="mb-4"></p></div>
+  <div id="optionsContainer"></div>
+  <div id="descriptionBox" style="
+  display: none;
+  background: #f1f1f1;
+  margin-top: 10px;
+  padding: 12px;
+  line-height:1.7;
+  font-size:12px;
+  border-left: 4px solid #4caf50;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+">
+  <strong>📘 Explanation:</strong>
+  <div id="descriptionText"></div>
+</div>
+  <br>
+ <div id="nextBtnWrapperrc15" class="fixed bottom-0 left-0 w-full px-4 py-2 bg-none shadow-md">
+  <button id="nextBtnrc15"
+    onclick="submitAnswer()"
+    class="w-full bg-purple-600 text-white font-bold text-sm py-2 rounded-full transition duration-300 ease-in-out hover:bg-purple-700 shadow-xl">
+    Next Question ➲
+  </button>
+</div>
+</div>
+
+<!-- Result Page -->
+<div id="resultPagerc15" class="card w-full max-w-md mx-1.5 hidden text-center">
+<img width="100%" src="https://www.lucentkitab.com/wp-content/uploads/2023/04/Mp-Gk-in-Hindi-.jpg" style="position:absolute; height:150px; border-radius: 0px 0px 20px 20px; left:0px; top:0px; z-index:-1;" />
+<h2 id="quizTitleResult" class="text-2xl font-bold text-center text-red-600 mb-2">मध्यप्रदेश सामान्य ज्ञान QUIZ<p style="color:pink; font-size:12px; letter-spacing:1.5px;">टॉप 200 महत्वपूर्ण प्रश्न</p></h2>
+  <div class="text-2xl mb-4">Your Score<br><span id="finalScorerc15" class="text-4xl text-yellow-600 font-bold">0 %</span></div>
+  <div id="userRankrc15" class="mt-4 text-green-600 text-lg font-semibold text-center"></div><br>
+  <div class="bg-white text-purple-700 p-2 rounded-lg shadow mb-4">
+    <div class="flex justify-between gap-2 mt-0 text-sm">
+      <div>
+      <div class="bg-blue-100 text-blue-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold" id="completionrc15"></p>
+        <p class="text-sm">पूर्णता</p>
+      </div></div>
+      <div>
+        <div class="bg-gray-100 text-gray-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold" id="totalQrc15"></p>
+        <p class="text-sm">कुल प्रश्न</p>
+      </div></div>
+      <div>
+      <div class="bg-green-100 text-green-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold text-green-600" id="correctrc15"></p>
+        <p class="text-sm">सही</p>
+      </div></div>
+      <div>
+      <div class="bg-red-100 text-red-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold text-red-600" id="wrongrc15"></p>
+        <p class="text-sm">गलत</p>
+      </div></div>
+    </div>
+  </div>
+ 
+  <div id="topLeaderboardrc15" class="bg-purple-100 text-purple-800 p-4 rounded shadow text-left text-sm max-h-60 overflow-y-auto mb-4"></div> 
+ 
+  <div id="scoreHistoryrc15" class="bg-white text-purple-900 p-4 rounded shadow text-left text-sm max-h-60 overflow-y-auto"></div> <br>
+  <div id="answerReviewrc15" class="bg-white text-red-600 p-4 rounded text-left text-sm max-h-100 overflow-y-auto mb-4"></div>
+  
+  <button onclick="showRestartPopup()"
+  class="mt-6 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-full shadow-lg hover:scale-105 transform transition duration-300 ease-in-out hover:shadow-xl flex items-center gap-2 mx-auto">
+  Restart Quiz
+</button>
+
+  <div class="text-center">
+<!-- Restart Quiz Popup -->
+<div id="restartPopup" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden px-5">
+  <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="restartPopupBox">
+    <h2 class="text-xl font-bold text-purple-800 mb-4">फिर से प्रयास करें?</h2>
+    <p class="text-gray-700 mb-6">क्या आप क्विज़ को फिर से शुरू करना चाहते हैं?</p>
+    <div class="flex justify-between">
+      <button onclick="hideRestartPopup()"
+        class="px-4 py-2 bg-gray-300 text-gray-800 rounded-full hover:bg-gray-400 transition">
+        ❌ नहीं
+      </button>
+      <button onclick="resetQuiz()"
+        class="px-5 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold rounded-full hover:scale-105 hover:shadow-lg transition transform duration-300">
+        ✅ हाँ, शुरू करें
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+<script>
+let currentQuestion = 0;
+let score = 0;
+let timer;
+let timeLeft = 60;
+const questions = [
+  
+{
+    "question": "देश का सबसे बड़ा बायोगैस संयंत्र मध्य प्रदेश में कहां स्थित है?",
+    "options": ["टेकारी (जबलपुर के समीप)", "भदभदा (भोपाल के समीप)", "मऊगंज (रीवा के समीप)", "पनचानपुर (खंडवा के समीप)"],
+    "answer": 1
+  },
+  {
+    "question": "निम्नलिखित में से प्राचीन गुफाओं वाले पर्यटन का स्थान कौन सा नहीं है?",
+    "options": ["मांडू", "बाघ गुफाएं", "उदयगिरि", "कंवरा गुफाएं"],
+    "answer": 0
+  },
+  {
+    "question": "बांधवगढ का किला कहां है?",
+    "options": ["इटारसी-भुसावल रेलमार्ग पर", "कटनी-बिलासपुर रेलमार्ग पर", "झांसी-मानिकपुर रेलमार्ग पर", "बीना-कोटा रेलमार्ग पर"],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश में नाट्यकला अकादमी कहां स्थापित है?",
+    "options": ["इन्दौर", "ग्वालियर", "भोपाल", "उज्जैन"],
+    "answer": 3
+  },
+  {
+    "question": "हिन्दी काव्य में छायावाद के प्रवर्तक कवि कौन माने जाते हैं?",
+    "options": ["मुकुटधर पांडे", "त्रिभुवन पांडे", "लोचन प्रसाद पांडे", "दिनेश पांडे"],
+    "answer": 0
+  },
+  {
+    "question": "उत्तर पूर्वी रेलवे का वैगन वर्कशाप कहां स्थित है?",
+    "options": ["कटनी", "भोपाल", "जबलपुर", "उपयुक्त सभी स्थानों पर"],
+    "answer": 1
+  },
+  {
+    "question": "मालवा के पठार की नदियां निम्नलिखित में से कौन-कौन सी हैं?",
+    "options": ["कुंवारी नदी, महानदी, तवा", "बेतवा, बैनगंगा, धसान", "केन, महानदी, सोन", "क्षिप्रा, चंबल, काली सिंध"],
+    "answer": 3
+  },
+  {
+    "question": "बारना नदी की नहरों से किस जिले में सिंचाई की जाती है?",
+    "options": ["सीहोर", "रायसेन", "दमोह", "भोपाल"],
+    "answer": 1
+  },
+  {
+    "question": "बेतवा घाटी विकास योजना के अंतर्गत निकाली गई नहर का क्या नाम है?",
+    "options": ["लंगटपुर नहर", "हलाली नहर", "सिंगापुर नहर", "पनचानपुर नहर"],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश में सबसे बड़ी अनुसूचित जनजाति कौन सी है?",
+    "options": ["गोंड", "भील", "सहरिया", "कोल"],
+    "answer": 0
+  },
+  
+  {
+    "question": "कर्क रेखा मध्य प्रदेश के किस भाग से गुजरती है?",
+    "options": ["मध्य भाग", "पूर्वी भाग", "पश्चिमी भाग", "दक्षिणी भाग"],
+    "answer": 0
+  },
+  {
+    "question": "‘राष्ट्रीय रामलीला मेला’ मध्य प्रदेश के किस नगर में आयोजित किया जाता है?",
+    "options": ["बालाघाट", "भोपाल", "शिवपुरी", "राजगढ"],
+    "answer": 1
+  },
+  {
+    "question": "‘भोपाल ट्रेजेडी’ नामक पुस्तक के रचयिता हैं?",
+    "options": ["खुशवंत सिंह", "डेविड वियर", "एम. अरुण सुब्रह्मण्यम", "एन. के. चोपड़ा"],
+    "answer": 2
+  },
+  {
+    "question": "ताप्ती नदी का उद्गम स्थल निम्नलिखित में से कौन सा है?",
+    "options": ["मुल्ताई", "राजपीला", "अमरकंटक", "जानापाव"],
+    "answer": 0
+  },
+  {
+    "question": "खरमौर पक्षी के लिए विख्यात मध्य प्रदेश का प्रमुख राष्ट्रीय उद्यान है?",
+    "options": ["माधव", "कान्हा", "सैलाना", "बांधवगढ"],
+    "answer": 2
+  },
+  {
+    "question": "निम्न में से कौन सा जोड़ा बेमेल है?",
+    "options": ["अमलाई-कागज उत्पादन", "भीमबेटका-मैंगनीज", "मझगंवा-हीरा उत्पादन", "बेलाडीला-लौह अयस्क उत्पादन"],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश की कौनसी सिंचाई परियोजना राज्य की प्रथम अंतरघाटी परियोजना है?",
+    "options": ["काली सरार सिंचाई परियोजना", "देजला-देवड़ा सिंचाई परियोजना", "चोरल सिंचाई परियोजना", "सिंहपुर बैराज परियोजना"],
+    "answer": 2
+  },
+  {
+    "question": "मध्य प्रदेश की सर्वाधिक ऊंची चोटी धूपगढ (1350 मीटर) निम्नलिखित में से किस भाग में स्थित है?",
+    "options": ["मध्य उच्च प्रदेश", "रीवा-पन्ना पठार", "सतपुड़ा-मैकाल श्रेणी", "पूर्वी पठार"],
+    "answer": 2
+  },
+  {
+    "question": "सिक्यूरिटी पेपर मिल कहाँ है?",
+    "options": ["नेपानगर", "देवास", "अमलाई", "होशंगाबाद"],
+    "answer": 3
+  },
+  {
+    "question": "‘पूर्वाग्रह’ नामक मासिक पत्रिका किस संस्था द्वारा प्रकाशित की जाती है?",
+    "options": ["मध्य प्रदेश फिल्म विकास निगम", "मध्य प्रदेश कला परिषद्", "कालिदास अकादमी", "भारत भवन"],
+    "answer": 3
+  },
+  
+   {
+    "question": "प्रयागराज स्तम्भ लेख की लम्बाई कितनी है?",
+    "options": ["35 फीट", "30 फीट", "20 फीट", "15 फीट"],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश का एकमात्र स्टाक एक्सचॆंज इन्दौर में है, इसे किस वर्ष स्थापित किया गया?",
+    "options": ["1937", "1930", "1948", "1954"],
+    "answer": 1
+  },
+  {
+    "question": "बाघ की गुफाएं किस लिए प्रसिद्ध हैं?",
+    "options": ["शैल चित्र के लिए", "बाघों के लिए", "प्राचीन मूर्तियं के लिए", "भूल-भुलैया के लिए"],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश राज्य किस खनिज की दृष्टि से समृद्ध नहीं है?",
+    "options": ["पेट्रोलियम", "लौह-अयस्क", "मैंगनीज", "कोयला"],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश की किस नदी में वर्ष पर्यन्त जल बना रहता है?",
+    "options": ["नर्मदा नदी", "सोन नदी", "केन नदी", "उपयुक्त सभी में"],
+    "answer": 3
+  },
+  {
+    "question": "'मध्य प्रदेश राज्य कृषि उद्योग विकास निगम' की स्थापना किस वर्ष की गई थी?",
+    "options": ["2 अक्टुबर,1972", "21 मार्च, 1969", "26 जनवरी, 1956", "12 फवरी, 1962"],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश में पहली बार राष्ट्रपति शासन कब लागू किया गया?",
+    "options": ["6 अक्टूबर, 1983", "4 अगस्त, 1970", "30 अप्रैल, 1977", "17 फरवरी, 1980"],
+    "answer": 2
+  },
+  {
+    "question": "निम्नांकित में से कौन सा जोड़ा बेमेल है?",
+    "options": ["मेलसा-विदिशा", "दशपुर -मन्दसौर", "गोपाचल-ग्वालियर", "महिष्मती-मंडला"],
+    "answer": 3
+  },
+  {
+    "question": "मध्य प्रदेश में हर 12 वें साल कुम्भ मेला कहां लगता है?",
+    "options": ["सांची", "ओंकारेश्वर", "चित्रकूट", "उज्जैन"],
+    "answer": 3
+  },
+  {
+    "question": "मध्य प्रदेश की सीमा कितने प्रदेशों के साथ जुड़ी हुई है?",
+    "options": ["5", "6", "7", "9"],
+    "answer": 0
+  },
+  
+  {
+    "question": "निम्न में से कौन सी नदी यमुना में नहीं मिलती है?",
+    "options": ["चम्बल", "बेतवा", "सोन", "काली सिंधु"],
+    "answer": 2
+  },
+  {
+    "question": "कोरकू जनजाति मध्य प्रदेश में कहां-कहां पाई जाती है?",
+    "options": [
+      "खण्ड्वा, होशंगाबाद, बैतूल, छिंदवाड़ा",
+      "जबलपुर, सागर, रीवा, सीधी",
+      "सतना, पन्ना, छतरपुर, टीकमगढ",
+      "शहडोल, रायसेन, मुरैना, मण्डला"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश में भारत की जनसंख्या का कितने प्रतिशत निवास करते हैं?",
+    "options": ["4.82", "5.99", "6.35", "6.88"],
+    "answer": 1
+  },
+  {
+    "question": "सतपुड़ा राष्ट्रीय उद्यान किसलिए प्रसिद्ध है?",
+    "options": [
+      "सांप व रेंगने वाले प्राणीयों हेतु",
+      "कृष्णमृगों हेतु",
+      "पक्षियों हेतु",
+      "शेरों हेतु"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश में विधानसभा सीटॊं की कुल संख्या कितनी है?",
+    "options": ["220", "230", "300", "400"],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश में बाघ की गुफाएं किस स्थान के समीप हैं?",
+    "options": ["रायसेन", "विदिशा", "धार", "राजगढ"],
+    "answer": 2
+  },
+  {
+    "question": "मालवा का पठार मध्य प्रदेश में कहां है?",
+    "options": ["मध्य भाग", "दक्षिणी-पूर्वी भाग", "उत्तरी-पश्चिमी भाग", "पूर्वी-उत्तरी भाग"],
+    "answer": 1
+  },
+  {
+    "question": "प्रथम पंचवर्षीय योजना का प्रमुख उद्देश्य क्या था?",
+    "options": [
+      "विद्युत उत्पादन बढाना",
+      "कृषि को सुदृढ बनाना",
+      "सिंचाई को बढावा देना",
+      "उद्योगों को बढावा देना"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "समाजसेवा हेतु दिया जाने वाला पुरस्कार कौन सा है?",
+    "options": [
+      "श्री रविशंकर शुक्ल पुरस्कार",
+      "इन्दिरा गांधी पुरस्कार",
+      "सरिता शर्मा पुरस्कार",
+      "उपयुक्त में से कोई नहीं"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "'इत्रदार महल' कहां स्थित है?",
+    "options": [
+      "अजयगढ किले में",
+      "ग्वालियर दुर्ग में",
+      "कालिंजर दुर्ग में",
+      "रायसेन दुर्ग में"
+    ],
+    "answer": 3
+  },
+  
+  {
+    "question": "इनमें से कौन परमार वंश का शासक नहीं था? (MPPSC 2017)",
+    "options": ["उपेन्द्र", "मुंज", "गांगेयदेव", "उदयादित्य"],
+    "answer": 2
+  },
+  {
+    "question": "धंगदेव किस वंश का शासक था? (MPPSC 2017)",
+    "options": ["जंजाक भुक्ति के चंदेल", "मालवा के परमार", "महिष्मति के कलचुरी", "त्रिपुरी के कल्चुरी"],
+    "answer": 0
+  },
+  
+   {
+    "question": "ग्वालियर के सिंधिया वंश का संस्थापक कौन था? (PEB Exam 2016)",
+    "options": ["सूरज सेन", "राणकोजी", "राणा सिंह", "मानसिंह"],
+    "answer": 1
+  },
+  {
+    "question": "किस जिले में अशोक के शिलालेख पाए गए हैं?",
+    "options": ["मुरैना", "ग्वालियर", "शिवपुरी", "दतिया"],
+    "answer": 3
+  },
+  {
+    "question": "पुरातत्व स्थल कायथा किस नगर के समीप स्थित है? (PEB Exam 2016)",
+    "options": ["उज्जैन", "इंदौर", "जबलपुर", "रीवा"],
+    "answer": 0
+  },
+  {
+    "question": "किस राजा ने उज्जैन में जंतर-मंतर वेधशाला का निर्माण करवाया? (PEB Exam 2016)",
+    "options": ["सतवंत सिंह", "सवाई जयसिंह", "भानुगुप्त", "महिपाल"],
+    "answer": 1
+  },
+  {
+    "question": "मौर्य युग में मालवा का पश्चिमी भाग अवंतिका कहलाता था जिसकी राजधानी उज्जैन थी तथा पूर्वी भाग अंकारा कहलाता था जिसकी राजधानी थी? (PEB Exam 2016)",
+    "options": ["विदिशा", "रायसेन", "भोपाल", "इनमें से कोई नहीं"],
+    "answer": 0
+  },
+  {
+    "question": "रानी अवंतिबाई का संबंध कहाँ से है? (PEB 2016)",
+    "options": ["रामगढ़ (मंडला)", "जबलपुर", "कटनी", "इनमें से कोई नहीं"],
+    "answer": 0
+  },
+  {
+    "question": "1857 के विद्रोह में सक्रिय रूप से भाग लेने वाली जनजाति है? (PEB Exam 2016)",
+    "options": ["भील", "गोड", "कोरकू", "बैगा"],
+    "answer": 0
+  },
+  {
+    "question": "निम्न में से कौनसा शहर कभी परमार राजाओं की राजधानी हुआ करता था? (PEB Exam 2016)",
+    "options": ["होशंगाबाद", "हरदा", "इंदौर", "धार"],
+    "answer": 3
+  },
+  {
+    "question": "मध्यप्रदेश में 1857 का स्वतंत्रता संग्राम कहाँ शुरू हुआ था? (PEB Exam 2016)",
+    "options": ["नीमच", "जबलपुर", "मुरैना", "ग्वालियर"],
+    "answer": 0
+  },
+  {
+    "question": "तात्या टोपे को कहाँ फांसी दी गई थी? (PEB Exam 2016)",
+    "options": ["ग्वालियर", "जबलपुर", "शिवपुरी", "दतिया"],
+    "answer": 2
+  },
+
+  {
+    "question": "बिंदुसार की मृत्यु के समय अशोक एक प्रांत का गवर्नर था। इस प्रांत की पहचान करें? (PEB 2015)",
+    "options": ["उज्जैन", "तक्षशिला", "सुवर्ण गिरि", "तोसली"],
+    "answer": 0
+  },
+  {
+    "question": "कौन-से राजा ध्रुपद संगीत के संरक्षक थे? (PEB Exam 2011)",
+    "options": ["राजा मानसिंह तोमर", "राजा अशोक", "राजा भोज", "इनमें से कोई नही"],
+    "answer": 0
+  },
+  {
+    "question": "मध्यप्रदेश के जबलपुर जिले में कलचुरी शासकों की राजधानी कहाँ पर थी? (PEB Exam 2010)",
+    "options": ["त्रिपुरी", "भेड़ाघाट", "गढ़", "सिहोरा"],
+    "answer": 0
+  },
+  {
+    "question": "प्राचीन भारत में सती प्रथा के प्रचलन का प्रथम पुरातात्विक साक्ष्य निम्नलिखित स्थलों में कहाँ प्राप्त हुआ? (PEB Exam 2010)",
+    "options": ["सॉची", "विदिशा", "ऐरण", "तिगवा"],
+    "answer": 2
+  },
+  {
+    "question": "होशंगशाह ने किस सदी में मांडू स्वतंत्र राज्य की स्थापना की? (PEB Exam 2010)",
+    "options": ["14वीं सदी में", "15वीं सदी में", "16वीं सदी में", "इनमें से कोई नहीं"],
+    "answer": 0
+  },
+  {
+    "question": "भरहूत स्तूप की खोज किसने की थी? (PEB 2010)",
+    "options": ["मार्शल", "कनिंघम", "स्मिथ", "दयाराम साहनी"],
+    "answer": 1
+  },
+  {
+    "question": "झाँसी की रानी लक्ष्मीबाई की मृत्यु कहाँ हुई? (PEB Exam 2010)",
+    "options": ["झाँसी", "ओरछा", "ग्वालियर", "कानपुर"],
+    "answer": 2
+  },
+  {
+    "question": "'बोधन दौआ' किसका सेनापति था? (MPPSC 2019)",
+    "options": ["शाहगढ़ के राजा बखतवली का", "बानपुर के राजा मर्दन सिंह का", "हीरापुर के राजा हिरदेशाह का", "झाँसी की रानी लक्ष्मीबाई का"],
+    "answer": 0
+  },
+  
+   {
+    "question": "कौन-सा राजवंश मध्यप्रदेश से संबंधित है?",
+    "options": ["कल्चुरि", "प्रतिहार", "चालुक्य", "काकतीय"],
+    "answer": 0
+  },
+  {
+    "question": "किस वंश ने ओरछा को बुंदेलखण्ड की राजधानी बनाया था?",
+    "options": ["बुंदेला", "मुगल", "चंदेल", "सिंधिया"],
+    "answer": 0
+  },
+  {
+    "question": "मंडला राजधानी थी?",
+    "options": ["होल्कर की", "परमार की", "सिंधिया की", "गोड की"],
+    "answer": 3
+  },
+  {
+    "question": "मांडू निम्नलिखित में से किससे संबंधित है?",
+    "options": ["जीवाजी राव", "रानी रूपमती", "अलाउ‌द्दीन खां", "झलकारी बाई"],
+    "answer": 1
+  },
+  {
+    "question": "इनमें से कौन परमार वंश का शासक नहीं था? (MPPSC 2017)",
+    "options": ["उपेन्द्र", "मुंज", "गांगेयदेव", "उदयादित्य"],
+    "answer": 2
+  },
+  {
+    "question": "धंगदेव किस वंश का शासक था? (MPPSC 2017)",
+    "options": ["जंजाक भुक्ति के चंदेल", "मालवा के परमार", "महिष्मति के कलचुरी", "त्रिपुरी के कल्चुरी"],
+    "answer": 0
+  },
+  {
+    "question": "मध्यप्रदेश में प्रागेतिहासिक शैलचित्र कहां पाए जाते है? (MPPSC 1993)",
+    "options": ["बांध की गुफाएं", "उदयगिरि", "सोनगिरी", "भीमबेटका"],
+    "answer": 3
+  },
+  {
+    "question": "अमझेरा रियासत का संबंध किस जिले से है? (MPPSC 2016)",
+    "options": ["झाबुआ", "धार", "खरगोन", "इनमें से कोई नही"],
+    "answer": 1
+  },
+  {
+    "question": "1956 में मध्य प्रदेश का कौनसा क्षेत्र महाराष्ट्र में मिला दिया गया था? (MPPSC 2010)",
+    "options": ["मालवा", "विदर्भ", "छत्तीसगढ", "चंदेरी"],
+    "answer": 1
+  },
+  
+   {
+    "question": "किस राजा ने उज्जैन में जंतर-मंतर वेधशाला का निर्माण करवाया? (PEB Exam 2016)",
+    "options": ["सतवंत सिंह", "सवाई जयसिंह", "भानुगुप्त", "महिपाल"],
+    "answer": 1
+  },
+  {
+    "question": "मौर्य युग में मालवा का पश्चिमी भाग अवंतिका कहलाता था जिसकी राजधानी उज्जैन थी तथा पूर्वी भाग अंकारा कहलाता था जिसकी राजधानी थी? (PEB Exam 2016)",
+    "options": ["विदिशा", "रायसेन", "भोपाल", "इनमें से कोई नहीं"],
+    "answer": 0
+  },
+
+  
+  {
+    "question": "मंडला राजधानी थी ? (MPPSC Pre 2010)",
+    "options": ["सिंधिया की", "गोंड की", "होल्कर की", "परमार की"],
+    "answer": 1
+  },
+  {
+    "question": "अकबर के साथ युद्ध करने वाली दुर्गावती रानी थी ? (MPPSC Pre 2010)",
+    "options": ["मंडला", "असीरगढ", "माडू", "राजगढ"],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश में अवंति किसे कहा जाता है ? (MPPSC Pre 2004)",
+    "options": ["विदिशा", "इंदौर", "उज्जैन", "चार"],
+    "answer": 2
+  },
+  {
+    "question": "जिब्राल्टर ऑफ इंडिया किस दुर्ग को कहा जाता है? (MPPSC Pre 2004)",
+    "options": ["बांधवगढ़", "ग्वालियर", "मांडू", "झांसी"],
+    "answer": 1
+  },
+  {
+    "question": "शहीद चंद्रशेखर आजाद का जन्म मध्यप्रदेश के किस जिले में हुआ था ? (MPPSC Pre 2017)",
+    "options": ["होशंगाबाद", "छिंडवाड़ा", "मंदसौर", "अलीराजपुर"],
+    "answer": 3
+  },
+  {
+    "question": "निम्न में से कौनसे स्वतंत्रता सेनानी / सेनानियों का जन्म मध्य प्रदेश मे हुआ था ? (MPPSC 2010)",
+    "options": ["टंट्या भील", "चंद्रशेखर आजाद", "उपर्युक्त दोनों", "इनमें से कोई नहीं"],
+    "answer": 2
+  },
+  {
+    "question": "सांची स्तूप का निर्माण किसने करवाया था?",
+    "options": ["चंद्रगुप्त", "गौतम बुद्ध", "महावीर", "अशोक"],
+    "answer": 3
+  },
+  {
+    "question": "किस राजवंश ने भारत को प्रसिद्ध खजुराहों के मंदिर दिये ? (PEB Exam 2016)",
+    "options": ["परमार", "चंदेल", "मौर्य", "होल्कर"],
+    "answer": 1
+  },
+  {
+    "question": "इतिहास के अनुसार किसने ग्वालियर की स्थापना की ? (PEB Exam 2016)",
+    "options": ["राणा सिंह", "सूरज सेन", "राजा विक्रमादित्य", "सम्राट अशोक"],
+    "answer": 1
+  },
+  
+  {
+    "question": "मध्यप्रदेश के निम्नलिखित स्थानों में से कौन-सा एक 80 डिग्री पूर्वी देशांतर पर या उसके निकटतम स्थित है?",
+    "options": ["जबलपुर", "रीवा", "पन्ना", "कटनी"],
+    "answer": 0
+  },
+  {
+    "question": "म.प्र. की निम्नलिखित में से कौन-सी घाटी, भ्रंश घाटी नहीं है?",
+    "options": ["सोन घाटी", "नर्मदा घाटी", "ताप्ती घाटी", "चम्बल घाटी"],
+    "answer": 3
+  },
+  {
+    "question": "चम्बल घाटी मध्यप्रदेश के किस भौतिक विभाग में स्थित है?",
+    "options": ["बघेलखंड का पठार", "बुंदेलखंड का पठार", "मध्यभारत का पठार", "विन्ध्य कगारी प्रदेश"],
+    "answer": 2
+  },
+  {
+    "question": "क्षेत्रफल के आधार पर भारत में मध्यप्रदेश राज्य कौन से स्थान पर है?",
+    "options": ["चौथे स्थान पर", "पहले स्थान पर", "तीसरे स्थान पर", "दूसरे स्थान पर"],
+    "answer": 3
+  },
+  {
+    "question": "निम्नलिखित में से कौन सा क्षेत्र मध्य प्रदेश में स्थित नहीं है?",
+    "options": ["छोटा नागपुर का पठार", "बघेलखंड", "मालवा", "महाकौशल"],
+    "answer": 0
+  },
+  {
+    "question": "मध्यप्रदेश को प्रमुख रूप से कितने प्राकृतिक विभागों में बांटा गया है?",
+    "options": ["2", "3", "4", "5"],
+    "answer": 1
+  },
+  {
+    "question": "मध्यप्रदेश के उच्च न्यायालय की स्थापना कब हुई?",
+    "options": ["1948", "1954", "1958", "1956"],
+    "answer": 3
+  },
+  {
+    "question": "मध्यप्रदेश के उच्च न्यायालय का मुख्यालय कहाँ स्थित है?",
+    "options": ["जबलपुर", "इंदौर", "ग्वालियर", "भोपाल"],
+    "answer": 0
+  },
+  {
+    "question": "किस जनजाति में 'घोटुल' संस्कृति प्रचलित है?",
+    "options": ["मुरिया", "हल्बा", "माड़िया", "भतरा"],
+    "answer": 0
+  },
+  {
+    "question": "किस जनजाति में 'दूध लौटावा' प्रथा प्रचलित है?",
+    "options": ["भील", "बैगा", "कोरकू", "गोंड"],
+    "answer": 3
+  },
+  
+   {
+    "question": "विंध्याचल ताप विद्युत परियोजना निम्न में से किन दो राज्यों को की संयुक्त परियोजना है?",
+    "options": ["मध्य प्रदेश - उत्तर प्रदेश", "मध्य प्रदेश - महाराष्ट्र", "मध्य प्रदेश - गुजरात", "मध्य प्रदेश - उड़ीसा"],
+    "answer": 2
+  },
+  {
+    "question": "देश की पहली केंद्रीय पुलिस ट्रेनिंग एकेडमी कहां स्थापित की गई?",
+    "options": ["सागर", "भोपाल", "ग्वालियर", "इंदौर"],
+    "answer": 1
+  },
+  {
+    "question": "मध्यप्रदेश में आरक्षित वनों का क्षेत्रफल कितना है?",
+    "options": ["58.7 हजार वर्ग किमी", "35.6 हजार वर्ग किमी", "33.2 हजार वर्ग किमी", "0.9 हजार वर्ग किमी"],
+    "answer": 0
+  },
+  {
+    "question": "सेंधवा में किसके नेतृत्व में \"आदिवासियों\" ने विद्रोह किया था?",
+    "options": ["भीमा नायक", "भृगु नायक", "गंजन सिंह", "वीरसा"],
+    "answer": 0
+  },
+  {
+    "question": "निम्न में से किसने मालवा की राजधानी धार से मांडू स्थांतरित की?",
+    "options": ["दिलवार खाँ", "होशंगशाह", "शहाबुद्दीन", "गजनी खाँ"],
+    "answer": 1
+  },
+  {
+    "question": "महमूद गजनबी ने किस सन में ग्वालियर पर आक्रमण किया?",
+    "options": ["1018 ई.", "1017 ई.", "1021 ई.", "1025 ई."],
+    "answer": 2
+  },
+  {
+    "question": "मध्य प्रदेश का पूर्वी देशांतर विस्तार है?",
+    "options": ["74° से 81°48'", "21°6' सें 26°30'", "8°4' सें 37°6'", "इनमें सें कोई नहीं"],
+    "answer": 0
+  },
+  {
+    "question": "भारतीय अंतरिक्ष अनुसंधान संस्थान (इसरो) द्वारा मध्य प्रदेश के किस जिले में कार्बन अनुमापन केंद्र स्थापित किया गया?",
+    "options": ["इंदौर", "मंडला", "बेतूल", "अलीराजपुर"],
+    "answer": 2
+  },
+  {
+    "question": "मध्यप्रदेश में अहिल्याबाई होल्कर ने लगभग 28 वर्षों तक शासन किया। उनका शासन काल था?",
+    "options": ["1767-1895", "1968 -1788", "1739-1778", "इममे सें कोई नहीं"],
+    "answer": 0
+  },
+  {
+    "question": "असीरगढ़ का किला मध्य प्रदेश में कहाँ स्थित है?",
+    "options": ["सतना", "खण्डवा", "धार", "बुरहानपुर"],
+    "answer": 3
+  },
+  {
+    "question": "मध्य प्रदेश में शीत ऋतु में लौटने वाले मानसून से होने वाली वर्षा को क्या कहते हैं?",
+    "options": ["पाला", "मावठा", "ओला", "सियाला"],
+    "answer": 1
+  },
+  {
+    "question": "मध्यप्रदेश में परमार वंश की स्वतंत्र सत्ता की स्थापना किसने की?",
+    "options": ["कृष्णराज (उपेंद्र)", "मुंज परमार", "सिंधुराज", "राजाभोज"],
+    "answer": 0
+  },
+  {
+    "question": "महादजी सिंधिया ने अपनी राजधानी उज्जैन से ग्वालियर स्थांतरित कब की?",
+    "options": ["1739", "1789", "1810", "1816"],
+    "answer": 2
+  },
+  {
+    "question": "मध्यप्रदेश में मिश्रित मिट्टी का मुख्य क्षेत्र कौन- सा है?",
+    "options": ["बघेलखंड", "बुंदेलखंड", "रीवा-पन्ना का पठार", "सतपुड़ा का पठार"],
+    "answer": 1
+  },
+  {
+    "question": "मध्य प्रदेश में सबसे बड़ा रेलवे रसोई- गृह कहां पर है?",
+    "options": ["जबलपुर", "उज्जैन", "भोपाल", "इटारसी"],
+    "answer": 3
+  },
+  {
+    "question": "रंगीन प्राकृतिक कपास का उत्पादन करने वाला देश का प्रथम राज्य कौन-सा है?",
+    "options": ["मध्य प्रदेश", "उत्तर प्रदेश", "महाराष्ट्र", "गुजरात"],
+    "answer": 0
+  },
+  {
+    "question": "तानसेन संगीत समारोह कहाँ मनाया जाता है?",
+    "options": ["ग्वालियर", "भोपाल", "छतरपुर", "रेवा"],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश शासन द्वारा वन्य जीवन संरक्षण अधिनियम लागू किया गया?",
+    "options": ["1971 में", "1975 में", "1974 में", "1972 में"],
+    "answer": 0
+  },
+  {
+    "question": "चंबल संभाग का मुख्यालय कहां है?",
+    "options": ["मुरैना जिले में", "ग्वालियर में", "भिंड में", "श्योपुर में"],
+    "answer": 0
+  },
+  {
+    "question": "निम्नलिखित में से किस परियोजना को राजीव सागर के नाम से भी जाना जाता है?",
+    "options": ["बावनथडी़", "सिंधिया", "माही", "बारगी"],
+    "answer": 0
+  },
+  {
+    "question": "महाराजा छत्रसाल बुंदेलखंड विश्वविद्यालय कहां स्थापित किया गया?",
+    "options": ["ओरछा", "छतरपुर", "टीकमगढ़", "सतना"],
+    "answer": 1
+  },
+  {
+    "question": "ख़जुराहो निम्न में से किसकी राजधानी रही है?",
+    "options": ["जैजाकभुक्ति के चंदेलों की धार्मिक राजधानी थी", "मालवा के परमारों की धार्मिक राजधानी थी", "कलचुरियों की धार्मिक राजधानी थी", "इनमें से कोई नहीं"],
+    "answer": 0
+  },
+  {
+    "question": "चंद्रशेखर आजाद किस स्थान पर शहीद हुए?",
+    "options": ["ऐशबाग गार्डन", "मुग़ल पार्क", "अल्फ्रेड पार्क", "जीब्राल्टल पार्क"],
+    "answer": 2
+  },
+  {
+    "question": "कितने सेमी की समवर्षा रेखा प्रदेश को दो भागों में विभाजित करती है?",
+    "options": ["40 सेमी", "60 सेमी", "100 सेमी", "200 सेमी"],
+    "answer": 1
+  },
+  {
+    "question": "मध्यप्रदेश की राजनीति के आधार तत्व है?",
+    "options": ["भौगोलिक", "क्षेत्रीय", "आर्थिक", "उपरोक्त सभी"],
+    "answer": 3
+  },
+  
+   {
+    "question": "मध्यप्रदेश में लौह अयस्क के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?",
+    "options": [
+      "लौह अयस्क उत्पादन में मध्यप्रदेश का देश में तीसरा स्थान है।",
+      "जबलपुर जिले के उत्तर-पूर्वी भाग में हेमेटाइट के निक्षेप हैं।",
+      "यहाँ के निक्षेप में अभ्रक और सिलिका की मात्रा अधिक है।",
+      "छत्तीसगढ़ राज्य के अलग होने के बाद लौह अयस्क के भण्डार घट गए।"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "मध्य प्रदेश में ग्राम पंचायत की घोषणा के लिए न्यूनतम जनसंख्या कितनी होनी चाहिए?",
+    "options": [
+      "500",
+      "1000",
+      "2000",
+      "5000"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "मध्यप्रदेश के किस जिले से कर्क रेखा नहीं गुजरती है?",
+    "options": [
+      "विदिशा",
+      "भोपाल",
+      "उज्जैन",
+      "इंदौर"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "मध्यप्रदेश की जलवायु के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?",
+    "options": [
+      "मध्यप्रदेश की जलवायु राज्य के मध्य से गुजरने वाली कर्क रेखा से प्रभावित है।",
+      "ग्वालियर गर्म ग्रीष्मकाल के साथ उपोष्ण कटिबंधीय जलवायु का एक उदाहरण है।",
+      "मध्यप्रदेश में अरब सागर की शाखा और बंगाल की खाड़ी की शाखा दोनों से वर्षा होती है।",
+      "राज्य की लगभग 50 प्रतिशत वर्षा दक्षिण-पश्चिम मानसून से प्राप्त होती है।"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "चंबल नहर सिंचाई परियोजना किससे संबंधित है?",
+    "options": [
+      "सिंध बेसिन",
+      "गंगा बेसिन",
+      "यमुना बेसिन",
+      "ताप्ती बेसिन"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "हबीब तनवीर का जन्म निम्नलिखित में से किस स्थान पर हुआ था?",
+    "options": [
+      "रायपुर",
+      "झाबुआ",
+      "इन्दौर",
+      "रतलाम"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "निम्नलिखित में से किसने मध्यप्रदेश के मुख्य सचिव के रूप में कार्य नहीं किया था?",
+    "options": [
+      "आर. पी. नाइक",
+      "बी. के. दुबे",
+      "आर.एस. खन्ना",
+      "पी. के. नरोन्हा"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "निम्नलिखित में से किस महिला ने 2017 में मध्य प्रदेश से राज्यसभा की एक सीट के लिए उपचुनाव जीता?",
+    "options": [
+      "जमुना देवी",
+      "राधा देवी",
+      "सम्पतिया उइके",
+      "कविता उइके"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "मध्य प्रदेश में वर्तमान में कुल कितने जिले हैं?",
+    "options": [
+      "53",
+      "55",
+      "52",
+      "50"
+    ],
+    "answer": 1
+  },
+
+  {
+    "question": "मलाजखंड किस खनिज उत्पादन से सम्बंधित है?",
+    "options": ["लिग्नाईट", "तांबा", "हीरा", "लौह अयस्क"],
+    "answer": 1
+  },
+  
+  {
+    "question": "मध्यप्रदेश के किस जिले में जनजाति का सर्वाधिक प्रतिशत है?",
+    "options": ["झाबुआ", "बड़वानी", "अलीराजपुर", "डिंडोरी"],
+    "answer": 2
+  },
+  {
+    "question": "घोटुल प्रथा क्या है?",
+    "options": [
+      "संयुक्त आवास जिसमें लड़के और लडकियां एक साथ रहते हों",
+      "जन्म से संबंधित रस्म",
+      "सामूहिक नृत्य",
+      "उपर्युक्त में से कोई नहीं"
+    ],
+    "answer": 0
+  },
+ 
+  {
+    "question": "'बूढ़ादेव' मध्यप्रदेश की किस जनजाति के प्रमुख देवता है?",
+    "options": ["कोल", "भिलाला", "भील", "बैगा"],
+    "answer": 3
+  },
+ 
+  {
+    "question": "राज्य में कितनी जनजातियाँ विशेष रूप से पिछड़ी घोषित हैं?",
+    "options": ["4", "3", "5", "2"],
+    "answer": 1
+  },
+  {
+    "question": "मध्यप्रदेश की सबसे बड़ी जनजाति है?",
+    "options": ["भील", "बैगा", "मुड़िया", "भारिया"],
+    "answer": 0
+  },
+  {
+    "question": "'करमा नृत्य' किस जनजाति से सम्बंधित है?",
+    "options": ["मुड़िया", "उरांव", "बैगा", "भारिया"],
+    "answer": 2
+  },
+  {
+    "question": "'उड़द दाल' को शुभ संकेत के रूप में प्रयुक्त करते हैं?",
+    "options": ["कमार", "अगरिया", "बैगा", "भतरा"],
+    "answer": 1
+  },
+  {
+    "question": "किस जनजाति में 'दूध लौटावा' प्रथा प्रचलित है?",
+    "options": ["भील", "बैगा", "कोरकू", "गोंड"],
+    "answer": 3
+  },
+  
+
+  {
+    "question": "म.प्र. का कुल क्षेत्रफल (वर्ग किमी) कितना है?",
+    "options": ["3, 08, 252", "3, 36, 391", "4, 34, 391", "3, 37, 194"],
+    "answer": 0,
+  },
+  {
+    "question": "वर्तमान में म.प्र. में सर्वाधिक क्षेत्रफल वाला जिला कौन सा है?",
+    "options": ["बस्तर", "रायपुर", "छिन्दवाड़ा", "पादुर्ना"],
+    "answer": 2,
+  },
+  {
+    "question": "निम्न में से कर्क रेखा राज्य के किस स्थान से नही गुजरती है?",
+    "options": ["उज्जैन", "इन्दौर", "जबलपुर", "भोपाल"],
+    "answer": 1,
+  },
+  {
+    "question": "म.प्र. की सबसे ऊँची चोटी धूपगढ़ की ऊँचाई कितने मीटर है?",
+    "options": ["1050 मी.", "1350 मी.", "1110 मी.", "1201 मी."],
+    "answer": 1,
+  },
+  {
+    "question": "वर्तमान म.प्र. (मई, 2025 तक) में न्यूनतम क्षेत्रफल किस जिले का है?",
+    "options": ["मैहर", "मऊगंज", "निवाड़ी", "इन्दौर"],
+    "answer": 2,
+  },
+  {
+    "question": "म.प्र. का चेरापुंजी कहा जाता है?",
+    "options": ["पंचमढ़ी", "अमरकंटक", "सामरी पाट", "जबलपुर"],
+    "answer": 0,
+  },
+  {
+    "question": "बुंदेल खण्ड क्षेत्र में निम्न में से शामिल जिला समुह है?",
+    "options": [
+      "मंदसौर, राजगढ, शिवपुरी",
+      "टीकमगढ, निवाड़ी, दमोह, छतरपुर",
+      "दुर्ग, रायपुर, राजनांदगाँव",
+      "रीवा, शहडोल, सतना"
+    ],
+    "answer": 1,
+  },
+  {
+    "question": "मालवा पठार की सर्वोच्च चोटी है?",
+    "options": ["सिगार", "छलाटी", "जानापाव", "इनमें से कोई नहीं"],
+    "answer": 0,
+  },
+  {
+    "question": "राज्य की सबसे ऊँची चोटी धूपगढ किस श्रेणी में है?",
+    "options": ["राजपिपला", "मैकल", "महादेव", "कैमूर"],
+    "answer": 2,
+  },
+  {
+    "question": "तीन प्रमुख जिलें कौन-से हैं, जो म.प्र. के कर्क रेखा के सबसे अधिक समीप है?",
+    "options": [
+      "इंदौर, जबलपुर, भोपाल",
+      "राजगढ, विदिशा, मण्डला",
+      "उज्जैन, रतलाम, राजगढ़",
+      "शिवपुरी, छतरपुर, रीवा"
+    ],
+    "answer": 2,
+  },
+  {
+    "question": "म.प्र. के वन सम्बन्धी तथ्यों में सही है -",
+    "options": [
+      "राज्य में 16 वन वृत्त है",
+      "प्रदेश के खण्डवा, जबलपुर, रीवा में सबसे बड़े वन वृत्त है।",
+      "प्रदेश के होशंगाबाद, इंदौर, बैतूल सबसे छोटे वन वृत्त है",
+      "उपरोक्त सभी कथन सत्य है"
+    ],
+    "answer": 3,
+  },
+  
+  {
+    "question": "चंबल नदी का उद्गम स्थल है?",
+    "options": ["जनापाव", "मुलताई", "इंदौर", "महो",],
+    "answer": 0,
+  },
+  
+{
+    "question": "मध्य प्रदेश में प्राकृतिक झरनों की अधिकता कहाँ पाई जाती है?",
+    "options": ["बघेलखंड", "मालवा", "सतपुड़ा", "ग्वालियर"],
+    "answer": 2,
+  },
+  {
+    "question": "पन्ना किस खनिज के लिए प्रसिद्ध है?",
+    "options": ["हीरा", "लौह अयस्क", "कोयला", "बॉक्साइट"],
+    "answer": 0,
+  },
+  {
+    "question": "केन नदी किस नदी की सहायक है?",
+    "options": ["गंगा", "यमुना", "नर्मदा", "सोन"],
+    "answer": 1,
+  },
+  {
+    "question": "मध्य प्रदेश में चावल उत्पादन में अग्रणी जिला कौन सा है?",
+    "options": [ "टीकमगढ़", "भिंड", "उज्जैन", "बालाघाट"],
+    "answer": 3,
+  },
+  {
+    "question": "सबसे अधिक गन्ना उत्पादन मध्य प्रदेश के किस जिले में होता है?",
+    "options": ["नरसिंहपुर", "गुना", "टीकमगढ़", "कटनी"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य प्रदेश के किस जिले में सबसे कम जनसंख्या घनत्व है?",
+    "options": [ "भोपाल", "डिंडोरी", "इंदौर", "नीमच"],
+    "answer": 1,
+  },
+  {
+    "question": "नर्मदा नदी किस दिशा में बहती है?",
+    "options": ["पूर्व से पश्चिम", "उत्तर से दक्षिण", "दक्षिण से उत्तर", "पश्चिम से पूर्व"],
+    "answer": 0,
+  },
+  {
+    "question": "काली सिंध नदी किस नदी की सहायक है?",
+    "options": ["यमुना", "चंबल", "गंगा", "बेतवा"],
+    "answer": 1,
+  },
+  {
+    "question": "मध्य प्रदेश का कौन सा क्षेत्र 'अनूप क्षेत्र' कहलाता है?",
+    "options": ["नर्मदा घाटी", "बघेलखंड", "बुंदेलखंड", "मालवा"],
+    "answer": 0,
+  },
+  {
+    "question": "अमरकंटक किस पर्वत श्रृंखला में स्थित है?",
+    "options": ["सतपुड़ा", "विंध्य", "मैकाल", "नीलगिरी"],
+    "answer": 2,
+  },
+  {
+    "question": "रीवा पठार किस के अंतर्गत आता है?",
+    "options": ["बघेलखंड", "मालवा", "बुंदेलखंड", "सतपुड़ा"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य प्रदेश की औसत वर्षा लगभग कितनी है?",
+    "options": ["800 मिमी", "1000 मिमी", "1200 मिमी", "1500 मिमी"],
+    "answer": 2,
+  },
+  {
+    "question": "मध्य प्रदेश की कौन सी नदी गुजरात में जाकर समुद्र में गिरती है?",
+    "options": ["चंबल", "नर्मदा", "बेतवा", "तवा"],
+    "answer": 1,
+  },
+  {
+    "question": "मध्य प्रदेश का सबसे बड़ा राष्ट्रीय उद्यान कौन सा है?",
+    "options": ["कान्हा", "सतपुड़ा", "पेंच", "बांधवगढ़"],
+    "answer": 0,
+  },
+  {
+    "question": "रायसेन जिले का प्रमुख जलाशय कौन सा है?",
+    "options": ["बरगी", "राजीव सागर", "बारी", "बारना"],
+    "answer": 3,
+  },
+  {
+    "question": "खरमौर पक्षी किस अभयारण्य में पाया जाता है?",
+    "options": ["कान्हा", "सैलाना", "पेंच", "वन विहार"],
+    "answer": 1,
+  },
+  {
+    "question": "बान्धवगढ़ राष्ट्रीय उद्यान किस जिले में है?",
+    "options": ["उमरिया", "शहडोल", "कटनी", "सतना"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य प्रदेश के किस जिले में जिंक और लेड खनिज पाए जाते हैं?",
+    "options": ["मंदसौर", "श्योपुर", "सिंगरौली", "सतना"],
+    "answer": 0,
+  },
+  {
+    "question": "शिवपुरी किस वन्यजीव अभ्यारण्य के लिए प्रसिद्ध है?",
+    "options": ["घड़ियाल", "माधव", "नौरादेही", "वन विहार"],
+    "answer": 1,
+  },
+  
+   {
+    "question": "मालवा के अंतिम परमार शासक कौन थे?",
+    "options": ["मुंज", "सिंह", "बूथपाल", "महलकदेव"],
+    "answer": 3,
+  },
+  {
+    "question": "मालवा पर मराठों का अधिकार किसने स्थापित किया?",
+    "options": ["बाजीराव प्रथम", "महादजी सिंधिया", "रणोजी सिंधिया", "होलकर"],
+    "answer": 2,
+  },
+  {
+    "question": "गोंडवाना साम्राज्य की राजधानी कहाँ थी?",
+    "options": ["गड़चिरोली", "गढ़मंडला", "चांद", "सिवनी"],
+    "answer": 1,
+  },
+  {
+    "question": "मध्य प्रदेश में भीमबेटका की गुफाएँ किस युग से संबंधित हैं?",
+    "options": ["मौर्य युग", "वैदिक युग", "पाषाण युग", "मुगल युग"],
+    "answer": 2,
+  },
+  {
+    "question": "अशोक के शिलालेख मध्य प्रदेश में किस स्थान पर पाए गए हैं?",
+    "options": ["सांची", "एरण", "विदिशा", "जबलपुर"],
+    "answer": 0,
+  },
+  {
+    "question": "चंद्रगुप्त विक्रमादित्य की राजधानी कहाँ थी?",
+    "options": ["पाटलिपुत्र", "उज्जैन", "विदिशा", "कांची"],
+    "answer": 1,
+  },
+  {
+    "question": "मध्यप्रदेश का कौन सा शहर गुप्तकालीन सिक्कों के लिए प्रसिद्ध है?",
+    "options": ["सागर", "विदिशा", "नरसिंहपुर", "खंडवा"],
+    "answer": 1,
+  },
+  {
+    "question": "सांची स्तूप का निर्माण किसने करवाया था?",
+    "options": ["चंद्रगुप्त", "समुद्रगुप्त", "अशोक", "हर्यक"],
+    "answer": 2,
+  },
+  {
+    "question": "मालवा के राजा भोज किस वंश से संबंधित थे?",
+    "options": ["गुप्त", "परमार", "सिंधिया", "होलकर"],
+    "answer": 1,
+  },
+  {
+    "question": "महाकौशल क्षेत्र मुख्यतः किस जनजाति के अधीन रहा?",
+    "options": ["भील", "कोल", "गोंड", "सहरिया"],
+    "answer": 2,
+  },
+  {
+    "question": "होलकर वंश की स्थापना किसने की?",
+    "options": ["मल्हारराव होलकर", "अहिल्याबाई", "तुकोजीराव", "यशवंतराव"],
+    "answer": 0,
+  },
+  {
+    "question": "अहिल्याबाई होलकर का शासनकाल कैसा माना जाता है?",
+    "options": ["कठोर", "धार्मिक", "शांतिपूर्ण और न्यायपूर्ण", "साम्राज्यवादी"],
+    "answer": 2,
+  },
+  {
+    "question": "1857 की क्रांति में विद्रोह का नेतृत्व सागर में किसने किया था?",
+    "options": ["रानी लक्ष्मीबाई", "शंकर शाह", "दामोदर पांडे", "टंट्या टोपे"],
+    "answer": 1,
+  },
+  {
+    "question": "1857 के विद्रोह में जबलपुर के नायक कौन थे?",
+    "options": ["राजा रघुनाथ शाह", "शंकर शाह", "टंट्या टोपे", "विठोबा जोशी"],
+    "answer": 1,
+  },
+  {
+    "question": "टंट्या भील को 'भारतीय रॉबिन हुड' क्यों कहा जाता है?",
+    "options": ["ब्रिटिशों का समर्थन किया", "गरीबों की मदद की", "राजा बना", "क्रांतिकारी भाषण"],
+    "answer": 1,
+  },
+  {
+    "question": "चंद्रशेखर आज़ाद का जन्म स्थान कहाँ है?",
+    "options": ["अलीराजपुर", "झाबुआ", "सीधी", "जबलपुर"],
+    "answer": 0,
+  },
+  {
+    "question": "द्वारकानाथ मिश्रा किससे संबंधित स्वतंत्रता सेनानी थे?",
+    "options": ["गांधीवादी", "क्रांतिकारी", "न्यायाधीश", "कवि"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्यप्रदेश में सबसे पहले नगर निगम कहाँ स्थापित हुआ?",
+    "options": ["इंदौर", "भोपाल", "जबलपुर", "ग्वालियर"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य भारत और विन्ध्य प्रदेश का विलय किस वर्ष हुआ?",
+    "options": ["1950", "1956", "1947", "1960"],
+    "answer": 1,
+  },
+  {
+    "question": "राजा रघुनाथ शाह किस जनजातीय राज्य के शासक थे?",
+    "options": ["गोंड", "भील", "कोल", "सहरिया"],
+    "answer": 0,
+  },
+  
+  {
+    "question": "प्रयागराज स्तम्भ लेख की लम्बाई कितनी है?",
+    "options": ["35 फीट", "30 फीट", "22 फीट", "15 फीट"],
+    "answer": 0,
+  },
+  
+  {
+    "question": "बाघ की गुफाएं किस लिए प्रसिद्ध हैं?",
+    "options": ["शैल चित्र के लिए", "बाघों के लिए", "प्राचीन मूर्तियं के लिए", "भूल-भुलैया के लिए"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य प्रदेश राज्य किस खनिज की दृष्टि से समृद्ध नहीं है?",
+    "options": ["पेट्रोलियम", "लौह-अयस्क", "मैंगनीज", "कोयला"],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य प्रदेश की किस नदी में वर्ष पर्यन्त जल बना रहता है?",
+    "options": ["नर्मदा नदी", "सोन नदी", "केन नदी", "उपयुक्त सभी में"],
+    "answer": 3,
+  },
+  
+  {
+    "question": "मध्य प्रदेश में पहली बार राष्ट्रपति शासन कब लागू किया गया?",
+    "options": ["6 अक्टूबर, 1983", "4 अगस्त, 1970", "30 अप्रैल, 1977", "17 फरवरी, 1980"],
+    "answer": 2,
+  },
+  {
+    "question": "निम्नांकित में से कौन सा जोड़ा बेमेल है?",
+    "options": ["मेलसा-विदिशा", "दशपुर -मन्दसौर", "गोपाचल-ग्वालियर", "महिष्मती-मंडला"],
+    "answer": 3,
+  },
+  {
+    "question": "मध्य प्रदेश में हर 12 वें साल कुम्भ मेला कहां लगता है?",
+    "options": ["सांची", "ओंकारेश्वर", "चित्रकूट", "उज्जैन"],
+    "answer": 3,
+  },
+  {
+    "question": "मध्य प्रदेश की सीमा कितने प्रदेशों के साथ जुड़ी हुई है?",
+    "options": ["5", "6", "7", "9"],
+    "answer": 0,
+  },
+  {
+    "question": "निम्न में से कौन सी नदी यमुना में नहीं मिलती है?",
+    "options": ["चम्बल", "बेतवा", "सोन", "काली सिंधु"],
+    "answer": 2,
+  },
+  {
+    "question": "कोरकू जनजाति मध्य प्रदेश में कहां-कहां पाई जाती है?",
+    "options": [
+      "खण्ड्वा, होशंगाबाद, बैतूल, छिंदवाड़ा",
+      "जबलपुर, सागर, रीवा, सीधी",
+      "सतना, पन्ना, छतरपुर, टीकमगढ",
+      "शहडोल, रायसेन, मुरैना, मण्डला"
+    ],
+    "answer": 0,
+  },
+  {
+    "question": "मध्य प्रदेश में भारत की जनसंख्या का कितने प्रतिशत निवास करते हैं?",
+    "options": ["4.82", "5.99", "6.35", "6.88"],
+    "answer": 1,
+  },
+
+  {
+    "question": "मध्य प्रदेश में विधानसभा सीटॊं की कुल संख्या कितनी है?",
+    "options": ["220", "230", "300", "400"],
+    "answer": 1,
+  },
+  
+   {
+    "question": "मालवा का पठार मध्य प्रदेश में कहां है?",
+    "options": [ "दक्षिणी-पूर्वी भाग", "मध्य भाग", "उत्तरी-पश्चिमी भाग", "पूर्वी-उत्तरी भाग"],
+    "answer": 0,
+  },
+  
+  {
+    "question": "'इत्रदार महल' कहां स्थित है?",
+    "options": ["अजयगढ किले में", "ग्वालियर दुर्ग में", "कालिंजर दुर्ग में", "रायसेन दुर्ग में"],
+    "answer": 3,
+  },
+  {
+    "question": "देश का सबसे बड़ा बायोगैस संयंत्र मध्य प्रदेश में कहां स्थित है?",
+    "options": ["टेकारी (जबलपुर के समीप)", "भदभदा (भोपाल के समीप)", "मऊगंज (रीवा के समीप)", "पनचानपुर (खंडवा के समीप)"],
+    "answer": 1,
+  },
+
+  {
+    "question": "निम्नलिखित में से प्राचीन गुफाओं वाले पर्यटन का स्थान कौन सा नहीं है?",
+    "options": ["मांडू", "बाघ गुफाएं", "उदयगिरि", "कंवरा गुफाएं"],
+    "answer": 0,
+  }
+  
+];
+
+function anonymizePreviousYouEntry() {
+  let leaderboardrc15 = JSON.parse(localStorage.getItem("leaderboardrc15") || "[]");
+
+  const existingNames = leaderboardrc15.map(e => e.name);
+  leaderboardrc15 = leaderboardrc15.map(entry => {
+    if (entry.name === "you") {
+      return { ...entry, name: generateUniqueRandomName(existingNames) };
+    }
+    return entry;
+  });
+
+  localStorage.setItem("leaderboardrc15", JSON.stringify(leaderboardrc15));
+}
+
+window.onload = () => {
+questions.sort(() => Math.random() - 0.5); 
+  anonymizePreviousYouEntry();
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15"));
+
+  if (!localStorage.getItem("consentGivenrc15")) {
+    document.getElementById("consentScreenrc15").classList.remove("hidden");
+    return;
+  }
+
+  if (saved && saved.completed) {
+    showResultPage(saved);
+  } else if (saved && !saved.completed && typeof saved.currentQuestion === "number") {
+    document.getElementById("continueModalrc15").classList.remove("hidden");
+  } else {
+    document.getElementById("quizPagerc15").classList.remove("hidden");
+    showQuestion();
+  }
+};
+
+function handleNextClick() {
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15")) || { answered: {}, selected: {} };
+  const answeredStatus = saved.answered[currentQuestion];
+
+  // ✅ Allow submit if already answered (even via timeout)
+  if (answeredStatus === "correct" || answeredStatus === "wrong") {
+    submitAnswer();
+    return;
+  }
+
+  // ❌ If not answered, shake options
+  const options = document.querySelectorAll(".option");
+  options.forEach(opt => {
+    opt.classList.add("shake-error");
+    setTimeout(() => opt.classList.remove("shake-error"), 500);
+  });
+}
+
+
+function acceptConsent() {
+  const checkbox = document.getElementById("consentCheckbox");
+  const consentLabel = document.querySelector(".consent-box"); // label पर class ज़रूरी है
+
+  if (!checkbox.checked) {
+    consentLabel.classList.add("shake-error");
+
+    setTimeout(() => {
+      consentLabel.classList.remove("shake-error");
+    }, 5200);
+
+    return;
+  }
+
+  // ✅ अगर चेक किया गया है तो proceed करें
+  localStorage.setItem("consentGivenrc15", "true");
+  document.getElementById("consentScreenrc15").classList.add("hidden");
+
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15"));
+  if (saved && !saved.completed && typeof saved.currentQuestion === "number") {
+    document.getElementById("continueModalrc15").classList.remove("hidden");
+  } else {
+    document.getElementById("quizPagerc15").classList.remove("hidden");
+    showQuestion();
+  }
+}
+
+function generateLeaderboardrc15(userScorePercent) {
+  const namesFemale = ["गुंजन", "निहारिका", "कविता", "प्रिया", "स्वाति", "पूजा", "स्नेहा", "अनिता", "नेहा", "शालिनी","आरती कुशवाह", "किरण", "राधा", "संगीता", "मधु", "रेणु", "नंदिनी", "शिवानी", "तृप्ति", "भारती",
+"दिव्या", "पारुल", "प्रियंका", "आराधना", "ज्योति रावत", "मेघा", "तनु यादव", "रुचि", "रचना", "ममता",
+"कंचन शर्मा", "दीपा", "श्वेता शर्मा", "नूतन", "कल्पना", "सावित्री", "लक्ष्मी", "भावना", "अर्चना", "सुजाता",
+"कुहू यादव", "इरा खान", "पायल", "तन्वी रावत", "मान्या अवस्थी", "निकिता", "कविता", "नेहा शर्मा", "रिमा यादव", "अनामिका"];
+  const namesMale = ["अर्जुन वर्मा", "राहुल शर्मा", "अमित सिंह", "सौरभ पटेल", "अभिषेक त्रिपाठी", "विक्रम राठौर", "मनोज मिश्रा", "संजय यादव", "दीपक अग्रवाल", "अजय गुप्ता",
+"नितिन जोशी", "मयंक तिवारी", "पंकज चौधरी", "आकाश कुशवाह", "विकास मालवीय", "अंकित ठाकुर", "करण महाजन", "अमन कश्यप", "कुशल चतुर्वेदी", "रवि शुक्ला",
+"प्रमोद श्रीवास्तव", "सुमित सक्सेना", "नरेश रावत", "विनय पांडेय", "शिवम गुप्ता", "प्रकाश राजपूत", "सुनील ठाकुर", "राजीव वर्मा", "नीरज कुमार", "गौरव शर्मा",
+"योगेश सेठ", "हर्ष रावत", "दिनेश चौहान", "अशोक उपाध्याय", "ललित सेन", "कमलेश यादव", "अनिल जैन", "तेजस दवे", "रोहित बिष्ट", "शैलेश परमार",
+"भूपेंद्र यादव", "देवेश शंकर", "राजेश राठौड़", "श्रवण नागर", "मोहित मेहता", "धीरज बंसल", "विवेक सहगल", "अनुज बग्गा", "तरुण माथुर", "संदीप कुशवाह"];
+  const usedNames = new Set();
+
+  function getRandomName() {
+    let name;
+    do {
+      name = Math.random() < 0.8
+        ? namesFemale[Math.floor(Math.random() * namesFemale.length)]
+        : namesMale[Math.floor(Math.random() * namesMale.length)];
+    } while (usedNames.has(name));
+    usedNames.add(name);
+    return name;
+  }
+
+  function getRandomScore() {
+    return Math.floor(Math.random() * 35) + 60; // 60 to 90
+  }
+
+  let randomUsers = Array.from({ length: 9 }, () => ({
+    name: getRandomName(),
+    score: getRandomScore()
+  }));
+
+  let leaderboardrc15, userRank;
+
+  if (userScorePercent >= 60) {
+    randomUsers.push({ name: "you", score: userScorePercent });
+    leaderboardrc15 = [...randomUsers].sort((a, b) => b.score - a.score);
+    userRank = leaderboardrc15.findIndex(user => user.name === "you") + 1;
+  } else {
+    // Add an extra random user to make 10 total (since 'you' is not included)
+    randomUsers.push({ name: getRandomName(), score: getRandomScore() });
+    leaderboardrc15 = [...randomUsers].sort((a, b) => b.score - a.score);
+    userRank = Math.floor(Math.random() * (2000 - 500 + 1)) + 500; // Random rank 500–2000
+  }
+
+  const top10 = leaderboardrc15.slice(0, 10);
+  return { top10, userRank };
+}
+
+function generateUniqueRandomName(usedNames) {
+  const allNames = ["गुंजन", "निहारिका", "कविता", "प्रिया", "स्वाति", "पूजा", "स्नेहा", "अनिता", "नेहा", "शालिनी","आरती कुशवाह", "किरण", "राधा", "संगीता", "मधु", "रेणु", "नंदिनी", "शिवानी", "तृप्ति", "भारती",
+"दिव्या", "पारुल", "प्रियंका", "आराधना", "ज्योति रावत", "मेघा", "तनु यादव", "रुचि", "रचना", "ममता",
+"कंचन शर्मा", "दीपा", "श्वेता शर्मा", "नूतन", "कल्पना", "सावित्री", "लक्ष्मी", "भावना", "अर्चना", "सुजाता",
+"कुहू यादव", "इरा खान", "पायल", "तन्वी रावत", "मान्या अवस्थी", "निकिता", "कविता", "नेहा शर्मा", "रिमा यादव", "अनामिका", "अर्जुन वर्मा", "राहुल शर्मा", "अमित सिंह", "सौरभ पटेल", "अभिषेक त्रिपाठी", "विक्रम राठौर", "मनोज मिश्रा", "संजय यादव", "दीपक अग्रवाल", "अजय गुप्ता",
+"नितिन जोशी", "मयंक तिवारी", "पंकज चौधरी", "आकाश कुशवाह", "विकास मालवीय", "अंकित ठाकुर", "करण महाजन", "अमन कश्यप", "कुशल चतुर्वेदी", "रवि शुक्ला",
+"प्रमोद श्रीवास्तव", "सुमित सक्सेना", "नरेश रावत", "विनय पांडेय", "शिवम गुप्ता", "प्रकाश राजपूत", "सुनील ठाकुर", "राजीव वर्मा", "नीरज कुमार", "गौरव शर्मा",
+"योगेश सेठ", "हर्ष रावत", "दिनेश चौहान", "अशोक उपाध्याय", "ललित सेन", "कमलेश यादव", "अनिल जैन", "तेजस दवे", "रोहित बिष्ट", "शैलेश परमार",
+"भूपेंद्र यादव", "देवेश शंकर", "राजेश राठौड़", "श्रवण नागर", "मोहित मेहता", "धीरज बंसल", "विवेक सहगल", "अनुज बग्गा", "तरुण माथुर", "संदीप कुशवाह"];
+  let name;
+  do {
+    name = allNames[Math.floor(Math.random() * allNames.length)];
+  } while (usedNames.includes(name));
+  return name;
+}
+
+function showDescription(description) {
+  const descBox = document.getElementById("descriptionBox");
+  const descText = document.getElementById("descriptionText");
+
+  descText.innerHTML = description;
+  descBox.style.display = "block";
+
+  // एनिमेशन शुरू करने से पहले opacity और transform reset करें
+  requestAnimationFrame(() => {
+    descBox.style.opacity = 1;
+    descBox.style.transform = "translateY(0)";
+  });
+}
+
+
+function resumeQuiz() {
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15"));
+  currentQuestion = saved.currentQuestion || 0;
+  score = saved.score || 0;
+  document.getElementById("continueModalrc15").classList.add("hidden");
+  document.getElementById("quizPagerc15").classList.remove("hidden");
+  showQuestion();
+}
+
+function startFresh() {
+  localStorage.removeItem("quizUserrc15");
+  document.getElementById("continueModalrc15").classList.add("hidden");
+  currentQuestion = 0;
+  score = 0;
+  document.getElementById("quizPagerc15").classList.remove("hidden");
+  showQuestion();
+}
+
+function renderQuestionPalette() {
+  const palette = document.getElementById("questionPaletterc15");
+  palette.innerHTML = ""; // पहले साफ़ करें
+
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i + 1;
+    btn.className = "w-8 h-8 rounded-full border text-sm font-semibold flex items-center justify-center";
+    
+    if (i === currentQuestion) {
+      btn.classList.add("bg-purple-600", "text-white");
+    } else {
+      btn.classList.add("bg-white", "text-purple-800", "border-purple-400");
+    }
+
+    btn.disabled = true; // user click न कर सके (optional)
+    palette.appendChild(btn);
+  }
+}
+
+function showResultPage(data) {
+  document.getElementById("quizPagerc15").classList.add("hidden");
+  document.getElementById("resultPagerc15").classList.remove("hidden");
+
+   const scorePercent = data.score;
+
+  // Set Score Data
+  document.getElementById("finalScorerc15").textContent = `${scorePercent} %`;
+  document.getElementById("completionrc15").textContent = `${scorePercent}%`;
+  document.getElementById("totalQrc15").textContent = data.total;
+  document.getElementById("correctrc15").textContent = data.correct;
+  document.getElementById("wrongrc15").textContent = data.total - data.correct;
+
+  // Review Section
+  const review = data.review.map((q, i) => `
+  <p style="line-height:1.7;"><strong>Q${i + 1} :</strong> ${q.question}<br/>
+  <span class="text-blue-700">✔ सही उत्तर : ${q.correct}</span></p>
+  ${q.description ? `
+  <div class="desc-box" style="background:#f9f9f9; padding:10px; font-size:10px; color:green; border-left:4px solid green;">
+    <strong>Explanation:</strong><p style="font-size:10px; color:#000;"> ${q.description}</p>
+  </div>` : ""}
+`).join("<hr class='my-2'/>");
+  document.getElementById("answerReviewrc15").innerHTML = review;
+
+  // 🏆 NEW: Use updated generateLeaderboard logic
+  const { top10, userRank } = generateLeaderboardrc15(scorePercent);
+
+  // Render Rank
+  document.getElementById("userRankrc15").textContent = `🎖️ आपकी रैंक : ${userRank}`;
+
+  // Render Top 10 Leaderboard
+  const usedNames = [];
+  const leaderboardHTML = top10.map((entry, i) => {
+    const isYou = entry.name === "you";
+    const name = isYou ? "you" : generateUniqueRandomName(usedNames);
+    usedNames.push(name);
+    return `
+      <div class="flex justify-between items-center px-3 py-1 rounded ${isYou ? 'bg-yellow-100 font-bold' : ''}">
+        <div class="w-6 text-left text-gray-700">${i + 1}.</div>
+        <div class="flex-1 text-center text-purple-800">${name}</div>
+        <div class="text-sm bg-purple-500 text-white px-2 py-1 rounded-full">${entry.score} %</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("topLeaderboardrc15").innerHTML = `<strong class="block mb-2">📊 Top 10 Leaderboard</strong>${leaderboardHTML}`;
+
+  // 🕓 Save History
+  let history = JSON.parse(localStorage.getItem("scoreHistoryrc15") || "[]");
+  history.unshift({ score: scorePercent, date: new Date().toLocaleString() });
+  history = history.sort((a, b) => b.score - a.score).slice(0, 2);
+  localStorage.setItem("scoreHistoryrc15", JSON.stringify(history));
+
+  document.getElementById("scoreHistoryrc15").innerHTML = 
+    `<strong class="text-sl block mb-2">Your Top Attempts :</strong>
+     <div class="space-y-3">
+       ${history.map((h, i) => {
+         const badgeClass = getScoreBadge(h.score);
+         const isBest = h.score === Math.max(...history.map(x => x.score));
+         return `
+           <div class="bg-white border border-purple-300 rounded-xl p-4 shadow-md flex justify-between items-center">
+             <div>
+               <p class="font-semibold text-purple-800">Attempt ${i + 1}</p>
+               <p class="text-sm text-gray-600 mt-1">${h.date}</p>
+               ${isBest ? `<span class="inline-block mt-1 text-xs text-green-700 font-semibold">🎯 Best Attempt</span>` : ""}
+             </div>
+             <div class="px-4 py-1 rounded-full text-sm font-bold shadow ${badgeClass}">${h.score}%</div>
+           </div>
+         `;
+       }).join("")}
+     </div>`;
+
+  // 🎉 Confetti
+  confetti({
+    particleCount: 140,
+    spread: 100,
+    origin: { y: 0.1 }
+  });
+}
+
+ 
+function getScoreBadge(score) {
+  if (score >= 90) return 'bg-green-600 text-white';
+  if (score >= 70) return 'bg-yellow-500 text-white';
+  return 'bg-red-500 text-white';
+}
+
+function getProcessedLeaderboardrc15() {
+  const rawData = JSON.parse(localStorage.getItem('leaderboardrc15') || '[]');
+  const processed = [];
+  const usedNames = [];
+
+  rawData.forEach(entry => {
+    if (entry.name === 'you') {
+      processed.push({ name: 'you', score: entry.score });
+    } else {
+      let randomName = generateRandomName(usedNames);
+      usedNames.push(randomName);
+      processed.push({ name: randomName, score: entry.score });
+    }
+  });
+
+  return processed.sort((a, b) => b.score - a.score);
+}
+
+function submitAnswer() {
+  currentQuestion++;
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15")) || { answered: {} };
+saved.currentQuestion = currentQuestion;
+saved.score = score;
+saved.total = questions.length;
+saved.completed = false;
+localStorage.setItem("quizUserrc15", JSON.stringify(saved));
+
+  if (currentQuestion >= questions.length) {
+    const review = questions.map(q => ({ question: q.question, correct: q.options[q.answer], description: q.description }));
+    const result = { completed: true, correct: score, score: Math.round((score / questions.length) * 100), total: questions.length, review };
+    let leaderboardrc15 = JSON.parse(localStorage.getItem("leaderboardrc15") || "[]");
+leaderboardrc15 = leaderboardrc15.filter(entry => entry.name !== "you");
+leaderboardrc15.push({ name: "you", score: Math.round((score / questions.length) * 100) });
+leaderboardrc15.sort((a, b) => b.score - a.score);
+localStorage.setItem("leaderboardrc15", JSON.stringify(leaderboardrc15));
+
+// Update current rank
+const rank = leaderboardrc15.findIndex(entry => entry.name === "you") + 1;
+document.getElementById("userRankrc15").textContent = `🎖️ आपकी रैंक : ${rank}`;
+    score = Math.round((score / questions.length) * 100);
+    localStorage.setItem("quizUserrc15", JSON.stringify(result));
+    showResultPage(result);
+  } else {
+    showQuestion();
+  }
+}
+
+function renderQuestionPalette() {
+  const palette = document.getElementById("questionPaletterc15");
+  palette.innerHTML = "";
+
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15")) || {};
+  const answered = saved.answered || {};
+
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("button");
+btn.textContent = i + 1;
+btn.className = "palette-btn";  // ✅ Simplified
+
+if (i === currentQuestion) {
+  btn.classList.add("current");
+}
+
+if (answered[i] === "correct") {
+  btn.classList.add("correct");
+} else if (answered[i] === "wrong") {
+  btn.classList.add("wrong");
+}
+    // क्लिक पर सवाल पर जाएँ
+    btn.onclick = () => {
+      currentQuestion = i;
+      showQuestion();
+    };
+
+    palette.appendChild(btn);
+  }
+}
+
+function saveScoreToLeaderboardrc15(score) {
+  const leaderboardrc15 = JSON.parse(localStorage.getItem('leaderboardrc15') || '[]');
+
+  // पिछले 'you' को random नाम देकर सेव करें (ताकि नए यूज़र को दिखे)
+  leaderboardrc15.forEach(entry => {
+    if (entry.name === 'you') {
+      entry.name = generateRandomName(leaderboardrc15.map(e => e.name));
+    }
+  });
+
+  // अब नया 'you' add करें
+  leaderboardrc15.push({ name: 'you', score });
+
+  localStorage.setItem('leaderboardrc15', JSON.stringify(leaderboardrc15));
+}
+
+function showQuestion() {
+  clearInterval(timer);
+  timeLeft = 30;
+  const timerEl = document.getElementById("timerrc15");
+  timerEl.classList.remove("blink");
+  timerEl.textContent = `${timeLeft}s`;
+
+  timer = setInterval(() => {
+  timeLeft--;
+  timerEl.textContent = `${timeLeft}s`;
+
+  if (timeLeft <= 15) {
+    timerEl.classList.remove("blink");
+    void timerEl.offsetWidth;
+    timerEl.classList.add("blink");
+
+    document.getElementById("timerrc15Text").textContent = "⏳ जल्दी उत्तर दें!";
+  } else {
+    document.getElementById("timerrc15Text").textContent = "";
+  }
+
+  if (timeLeft <= 0) {
+    clearInterval(timer);
+    autoSubmitAnswer();
+  }
+}, 1000);
+
+  const q = questions[currentQuestion];
+  document.getElementById("questionCounterrc15").textContent = `Q ${currentQuestion + 1}/${questions.length}`;
+
+  const questionTextEl = document.getElementById("questionText");
+  questionTextEl.classList.remove("zoom-out");
+  void questionTextEl.offsetWidth;
+  questionTextEl.textContent = q.question;
+  questionTextEl.classList.add("zoom-out");
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+
+  // ✅ CLEAR DESCRIPTION
+  const descBox = document.getElementById("descriptionBox");
+  const descText = document.getElementById("descriptionText");
+  descBox.style.display = "none";
+  descBox.style.opacity = 0;
+  descBox.style.transform = "translateY(10px)";
+  descText.innerHTML = "";
+
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15")) || { answered: {}, selected: {} };
+  const answeredStatus = saved.answered[currentQuestion];
+  const selectedOption = saved.selected ? saved.selected[currentQuestion] : null;
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option zoom-out";
+
+    const optionLabel = String.fromCharCode(65 + i);
+    div.innerHTML = `<strong>${optionLabel}.</strong> ${opt}`;
+
+    if (answeredStatus) {
+      if (i === q.answer) div.classList.add("correct");
+      if (typeof selectedOption === "number" && selectedOption === i && selectedOption !== q.answer) {
+        div.classList.add("wrong");
+      }
+    } else {
+      div.onclick = () => selectOption(div, i, q.answer);
+    }
+
+    container.appendChild(div);
+  });
+
+  if (answeredStatus) {
+    Array.from(container.children).forEach(opt => {
+      opt.onclick = null;
+    });
+  }
+
+  renderQuestionPalette();
+
+  const nextBtn = document.getElementById("nextBtnrc15");
+  nextBtn.onclick = handleNextClick;
+  document.getElementById("nextBtnWrapperrc15").style.display = "block";
+}
+
+function autoSubmitAnswer() {
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15")) || { answered: {}, selected: {} };
+  const q = questions[currentQuestion];
+
+  // कोई उत्तर नहीं चुना गया - timeout default = गलत
+  saved.answered[currentQuestion] = "wrong";
+  saved.selected = saved.selected || {};
+  saved.selected[currentQuestion] = null;
+
+  // localStorage में सेव करें
+  localStorage.setItem("quizUserrc15", JSON.stringify(saved));
+
+  // सही उत्तर दिखाएँ
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option zoom-out";
+    const optionLabel = String.fromCharCode(65 + i);
+    div.innerHTML = `<strong>${optionLabel}.</strong> ${opt}`;
+    if (i === q.answer) div.classList.add("correct");
+    container.appendChild(div);
+  });
+
+  showDescription(q.description); // ✅ ये भी add कर सकते हैं
+
+  // अब actual submit करें
+  setTimeout(() => {
+    submitAnswer();
+  }, 2000);
+}
+
+
+function selectOption(elem, selected, correct) {
+  clearInterval(timer);
+  const options = document.querySelectorAll(".option");
+  options.forEach(opt => opt.onclick = null);
+
+  // Save Answer Status
+  const saved = JSON.parse(localStorage.getItem("quizUserrc15")) || { answered: {} };
+  if (selected === correct) {
+    elem.classList.add("correct");
+    score++;
+    saved.answered[currentQuestion] = "correct";
+  } else {
+    elem.classList.add("wrong");
+    options[correct].classList.add("correct");
+    saved.answered[currentQuestion] = "wrong";
+  }
+  
+  showDescription(questions[currentQuestion].description);
+
+  saved.score = score;
+  saved.selected = saved.selected || {};
+saved.selected[currentQuestion] = selected;
+  saved.currentQuestion = currentQuestion;
+  saved.total = questions.length;
+  saved.completed = false;
+  localStorage.setItem("quizUserrc15", JSON.stringify(saved));
+  saved.selectedOption = saved.selectedOption || {};
+  saved.selectedOption[currentQuestion] = selected;
+  renderQuestionPalette(); // Palette रंग अपडेट करें
+
+  const nextBtn = document.querySelector("button[onclick='submitAnswer()']");
+  nextBtn.textContent = currentQuestion === questions.length - 1 ? "💥 Show Result" : "Next Question ➲";
+}
+
+
+function resetQuiz() {
+  // Popup को हाइड करें
+  document.getElementById("restartPopup").classList.add("hidden");
+
+  // क्विज प्रगति और रिज़ल्ट हटाएं
+  localStorage.removeItem("quizUserrc15");
+
+  // सवालों को रैंडमाइज़ करें
+  questions.sort(() => Math.random() - 0.5);
+
+  // इनिशियल वैल्यूज सेट करें
+  currentQuestion = 0;
+  score = 0;
+  
+  const descBox = document.getElementById("descriptionBox");
+  if (descBox) {
+    descBox.style.display = "none";
+    descBox.style.opacity = 0;
+    descBox.style.transform = "translateY(10px)";
+  }
+
+  // रिजल्ट पेज छुपाएँ और क्विज़ पेज दिखाएँ
+  document.getElementById("resultPagerc15").classList.add("hidden");
+  document.getElementById("quizPagerc15").classList.remove("hidden");
+
+  showQuestion(); // पहला सवाल दिखाएँ
+}
+
+</script>
+<script>
+// ✅ Consent checkbox से बटन enable/disable करें
+document.addEventListener("DOMContentLoaded", () => {
+  const checkbox = document.getElementById("consentCheckbox");
+  const startBtn = document.getElementById("startQuizBtn");
+
+  checkbox.addEventListener("change", () => {
+    startBtn.disabled = !checkbox.checked;
+    startBtn.classList.toggle("opacity-50", !checkbox.checked);
+    startBtn.classList.toggle("cursor-not-allowed", !checkbox.checked);
+  });
+});
+
+// ✅ Start Quiz Button Handler
+function startQuiz() {
+  document.getElementById("consentPagerc15").classList.add("hidden");
+  document.getElementById("quizPagerc15").classList.remove("hidden");
+  showQuestion();
+}
+</script>
+<script>
+  window.addEventListener("load", () => {
+    const loader = document.getElementById("loaderOverlay");
+    if (loader) loader.style.display = "none";
+  });
+</script>
+
+<script>
+function showRestartPopup() {
+  const popup = document.getElementById("restartPopup");
+  const box = document.getElementById("restartPopupBox");
+
+  popup.classList.remove("hidden");
+
+  // Animate In
+  setTimeout(() => {
+    box.classList.add("scale-100", "opacity-100");
+    box.classList.remove("scale-95", "opacity-0");
+  }, 50);
+}
+
+function hideRestartPopup() {
+  const popup = document.getElementById("restartPopup");
+  const box = document.getElementById("restartPopupBox");
+
+  // Animate Out
+  box.classList.remove("scale-100", "opacity-100");
+  box.classList.add("scale-95", "opacity-0");
+
+  setTimeout(() => {
+    popup.classList.add("hidden");
+  }, 300);
+}
+</script>
+<script>
+/* ================================
+   🔥 ALL-IN-ONE AUTO CACHE SYSTEM
+   Works with ONLY index.html
+   Images, Icons, CSS, JS cached
+   Works on GitHub Pages & Hosting
+   ================================ */
+
+if ("serviceWorker" in navigator) {
+
+  const swCode = `
+    const CACHE_NAME = "auto-cache-v1";
+
+    self.addEventListener("install", e => {
+      self.skipWaiting();
+    });
+
+    self.addEventListener("activate", e => {
+      e.waitUntil(
+        caches.keys().then(keys => {
+          return Promise.all(
+            keys.map(k => {
+              if (k !== CACHE_NAME) return caches.delete(k);
+            })
+          );
+        })
+      );
+      self.clients.claim();
+    });
+
+    self.addEventListener("fetch", e => {
+      const req = e.request;
+
+      if (
+        req.destination === "image" ||
+        req.destination === "style" ||
+        req.destination === "script" ||
+        req.url.includes("icon")
+      ) {
+        e.respondWith(
+          caches.match(req).then(cacheRes => {
+            if (cacheRes) return cacheRes;
+
+            return fetch(req).then(netRes => {
+              return caches.open(CACHE_NAME).then(cache => {
+                cache.put(req, netRes.clone());
+                return netRes;
+              });
+            });
+          })
+        );
+      }
+    });
+  `;
+
+  const blob = new Blob([swCode], { type: "application/javascript" });
+  const swURL = URL.createObjectURL(blob);
+
+  navigator.serviceWorker.register(swURL)
+    .then(() => console.log("✅ Auto Cache System Enabled"))
+    .catch(err => console.log("❌ Cache Error:", err));
+
+}
+</script>
